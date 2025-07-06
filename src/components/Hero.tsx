@@ -53,7 +53,7 @@ const Hero = () => {
           <div className="flex flex-col items-center space-y-3 sm:space-y-4 mb-4">
             <FloatingElement delay={0}>
               <img
-                src="images/buhari hotel logo.png"
+                src="images/buhari hotel logo2.png"
                 alt="Hero Part 1"
                 className="w-52 sm:w-72 md:w-80 object-contain mx-auto"
               />
@@ -76,7 +76,7 @@ const Hero = () => {
 
           {/* Tagline */}
           <FloatingElement delay={600}>
-            <p className="text-lg sm:text-xl md:text-2xl text-gold-400 mb-8 font-serif">
+            <p className="text-lg sm:text-xl md:text-2xl text-gold-600 mb-8 font-serif">
               Home of the Legendary Chicken 65
             </p>
           </FloatingElement>
@@ -84,11 +84,11 @@ const Hero = () => {
           {/* Info Tags */}
           <FloatingElement delay={800}>
             <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-8 mb-8">
-              <div className="flex items-center space-x-2 text-white">
+              <div className="flex items-center space-x-2 text-#2E0D14 font-semibold">
                 <Star className="h-5 w-5 text-gold-400" />
                 <span className="text-base sm:text-lg">Chennai's Royal Dining Experience</span>
               </div>
-              <div className="flex items-center space-x-2 text-white">
+              <div className="flex items-center space-x-2 text-#2E0D14 font-semibold">
                 <MapPin className="h-5 w-5 text-gold-400" />
                 <span className="text-base sm:text-lg">6 Branches Across Chennai</span>
               </div>

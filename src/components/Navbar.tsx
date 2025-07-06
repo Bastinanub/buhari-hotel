@@ -29,7 +29,7 @@ const Navbar = () => {
     scrolled ? '' : 'bg-transparent'
   }`}
   style={{
-    backgroundColor: scrolled ? '#335C67' : 'transparent',
+    backgroundColor: scrolled ? '#2E0D14' : 'transparent',
   }}
 >
   <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -56,9 +56,9 @@ const Navbar = () => {
               to={item.path}
               className={`px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 focus:outline-none ${
                 location.pathname === item.path
-                  ? 'text-gold-500 bg-[#0A400C]'
+                  ? 'text-gold-500 bg-[#F8F5E2]'
                   : scrolled
-                  ? 'text-white hover:text-gold-400 hover:bg-[#0A400C]'
+                  ? 'text-white hover:text-gold-400 hover:bg-[#F8F5E2]'
                   : 'text-white hover:text-gold-300'
               }`}
             >
@@ -81,7 +81,7 @@ const Navbar = () => {
 
   {isOpen && (
     <div className="md:hidden">
-      <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-[#0A400C] shadow-lg">
+      <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-gold-400 shadow-lg">
         {navItems.map((item) => (
           <Link
             key={item.name}

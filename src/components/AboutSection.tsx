@@ -46,7 +46,7 @@ const FloatingElement = ({ children, delay = 0, direction = 'up' }) => {
 
 const AboutSection = () => {
   return (
-   <section id="about" className="relative py-12 sm:py-20 overflow-hidden" style={{ backgroundColor: '#FBF9E4' }}>
+   <section id="about" className="relative py-12 sm:py-20 overflow-hidden" style={{ backgroundColor: '#2E0D14' }}>
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-10 sm:mb-16">
@@ -72,7 +72,7 @@ const AboutSection = () => {
     pagination={{ clickable: true }}
     autoplay={{ delay: 5000 }}
     loop={true}
-    className="w-full rounded-xl shadow-xl overflow-hidden" style={{ backgroundColor: '#567C8D' }}
+    className="w-full rounded-xl shadow-xl overflow-hidden" style={{ backgroundColor: '#F8F5E2' }}
   >
     {[
       {
