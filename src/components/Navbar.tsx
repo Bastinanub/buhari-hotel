@@ -36,7 +36,7 @@ const Navbar = () => {
     <div className="flex justify-between items-center h-16">
       <Link to="/" className="flex items-center space-x-2">
         <img
-          src="images/buhari hotel logo.png"
+          src="images/buhari hotel logo2.png"
           alt="Buhari Hotel Icon"
           className="h-12 w-12 object-contain"
         />

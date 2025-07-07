@@ -5,14 +5,16 @@ import SignatureDishesSection from '../components/SignatureDishesSection';
 import Chicken65Section from '../components/Chicken65Section';
 import BranchesSection from '../components/BranchesSection';
 import FAQSection from '../components/FAQSection';
+import SignatureDishGallery from '../components/SignatureDishGallery';  
 
 const Home = () => {
   return (
     <div>
       <Hero />
       <AboutSection />
-      <SignatureDishesSection />
       <Chicken65Section />
+      <SignatureDishesSection />
+      <SignatureDishGallery />
       <BranchesSection />
       <FAQSection />
     </div>

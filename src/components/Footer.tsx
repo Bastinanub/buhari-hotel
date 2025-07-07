@@ -3,7 +3,7 @@ import { Crown, MapPin, Phone, Mail, Clock } from 'lucide-react';
 
 const Footer = () => {
   return (
-    <footer className="bg-ruby-900 text-white">
+    <footer className=" text-white" style={{ backgroundColor: '#2E0D14' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="col-span-1">

@@ -76,7 +76,7 @@ const BranchesSection = () => {
   ];
 
   return (
-    <section id="branches" className="py-20 bg-gradient-to-br from-gold-50 to-gold-100">
+    <section id="branches" className="py-20 " style={{ backgroundColor: '#2E0D14' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
@@ -169,18 +169,7 @@ const BranchesSection = () => {
         </Swiper>
 
         {/* Call-to-action */}
-        <div className="mt-16 text-center">
-          <div className="bg-gradient-to-r from-ruby-700 to-ruby-800 text-white p-8 rounded-lg shadow-xl">
-            <h3 className="text-2xl font-bold mb-4">Visit Any Branch</h3>
-            <p className="text-lg mb-6">
-              All our branches serve the same authentic recipes and maintain the royal dining experience
-              that Buhari Hotel is famous for across Chennai.
-            </p>
-            <button className="bg-yellow-500 hover:bg-yellow-600 text-white px-8 py-3 rounded-lg font-semibold transform hover:scale-105 transition-all duration-200">
-              Get Directions
-            </button>
-          </div>
-        </div>
+       
       </div>
     </section>
   );
