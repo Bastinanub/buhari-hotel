@@ -1,7 +1,10 @@
-/** @type {import('tailwindcss').Config} */
-export default {
-  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+module.exports = {
+  content: ['./src/**/*.{js,ts,jsx,tsx}'],
   theme: {
+    fontFamily: {
+      serif: ['var(--font-cinzel)', 'serif'],
+      sans: ['var(--font-lato)', 'sans-serif'],
+    },
     extend: {
       colors: {
         'ruby': {
@@ -15,6 +18,7 @@ export default {
           700: '#b91c1c',
           800: '#991b1b',
           900: '#7f1d1d',
+          1000: '#2E0D14', // Custom deep ruby/maroon
         },
         'gold': {
           50: '#fffbeb',
@@ -36,6 +40,7 @@ export default {
         'slide-in-right': 'slideInRight 0.6s ease-out',
         'bounce-subtle': 'bounceSubtle 2s infinite',
         'slide-in-delayed': 'slideInDelayed 0.8s ease-out',
+        'float-slow': 'float 6s ease-in-out infinite',
       },
       keyframes: {
         fadeIn: {
@@ -62,8 +67,12 @@ export default {
           '0%': { transform: 'translateX(50px)', opacity: '0' },
           '100%': { transform: 'translateX(0)', opacity: '1' },
         },
+        float: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-10px)' },
+        }
       },
-    },
+    }
   },
   plugins: [],
 };

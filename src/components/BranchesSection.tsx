@@ -1,78 +1,135 @@
+'use client';
+
 import React from "react";
 import { MapPin, Clock, Phone, Star, ExternalLink } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Autoplay } from "swiper/modules";
+import Image from "next/image";
 import "swiper/css";
 import "swiper/css/pagination";
 
 const BranchesSection = () => {
   const branches = [
     {
-      name: "Anna Nagar (Main Branch)",
-      address: "2nd Avenue, Anna Nagar, Chennai - 600040",
-      phone: "+91-44-2615-2627",
-      timing: "11:00 AM - 11:00 PM",
+      name: "Mount Road (Triplicane)",
+      address: "No. 83, Anna Salai, Mount Road, Chennai 600002",
+      phone: "+91 44 2855 1951",
+      timing: "Open Late",
       rating: "4.5",
-      reviews: "1,200+",
-      googleUrl: "https://maps.google.com",
-      image: "/images/branches/anna-nagar.jpg",
+      reviews: "2000+",
+      googleUrl: "https://maps.google.com/?q=Buhari+Hotel+Mount+Road",
+      image: "/images/branches/anna-nagar.jpg", // Placeholder - reusing existing
       isMain: true,
+      notes: "Historic flagship"
     },
     {
-      name: "T. Nagar Branch",
-      address: "Ranganathan Street, T. Nagar, Chennai - 600017",
-      phone: "+91-44-2815-3456",
+      name: "Ashok Nagar",
+      address: "T1 & T2, 1st Avenue, Jawaharlal Nehru Rd, Chennai 600083",
+      phone: "044-64596162",
       timing: "11:00 AM - 11:00 PM",
-      rating: "4.4",
-      reviews: "890+",
-      googleUrl: "https://maps.google.com",
+      rating: "4.1",
+      reviews: "1000+",
+      googleUrl: "https://maps.google.com/?q=Buhari+Hotel+Ashok+Nagar",
+      image: "/images/branches/t-nagar.jpg", // Placeholder
+      isMain: false,
+      notes: "Multicuisine"
+    },
+    {
+      name: "Central (Egmore)",
+      address: "No. 3/1, Opposite Central Station, EVR Periyar Rd, Chennai 600003",
+      phone: "044-65323232",
+      timing: "Convenient for travelers",
+      rating: "4.2",
+      reviews: "800+",
+      googleUrl: "https://maps.google.com/?q=Buhari+Hotel+Central+Egmore",
+      image: "/images/branches/adyar.jpg", // Placeholder
+      isMain: false,
+      notes: "Opposite Central Station"
+    },
+    {
+      name: "T Nagar",
+      address: "Gopathi Narayanaswami Chetty Rd, T Nagar, Chennai 600017",
+      phone: "044-64577172",
+      timing: "Busy urban spot",
+      rating: "4.3",
+      reviews: "900+",
+      googleUrl: "https://maps.google.com/?q=Buhari+Hotel+T+Nagar",
       image: "/images/branches/t-nagar.jpg",
       isMain: false,
+      notes: "Busy urban spot"
     },
     {
-      name: "Adyar Branch",
-      address: "Lattice Bridge Road, Adyar, Chennai - 600020",
-      phone: "+91-44-2441-7890",
-      timing: "11:00 AM - 11:00 PM",
-      rating: "4.3",
-      reviews: "750+",
-      googleUrl: "https://maps.google.com",
-      image: "/images/branches/adyar.jpg",
-      isMain: false,
-    },
-    {
-      name: "Velachery Branch",
-      address: "Velachery Main Road, Chennai - 600042",
-      phone: "+91-44-2247-5678",
-      timing: "11:00 AM - 11:00 PM",
-      rating: "4.4",
-      reviews: "650+",
-      googleUrl: "https://maps.google.com",
+      name: "Velacheri",
+      address: "Tharamani Road, Velacheri, Chennai",
+      phone: "See Google",
+      timing: "Open late",
+      rating: "4.0",
+      reviews: "500+",
+      googleUrl: "https://maps.google.com/?q=Buhari+Hotel+Velacheri",
       image: "/images/branches/velachery.jpg",
       isMain: false,
+      notes: "Open late"
     },
     {
-      name: "Porur Branch",
-      address: "Trunk Road, Porur, Chennai - 600116",
-      phone: "+91-44-2678-9012",
+      name: "Shenoy Nagar",
+      address: "Shenoy Nagar, Chennai",
+      phone: "Varies",
       timing: "11:00 AM - 11:00 PM",
-      rating: "4.2",
-      reviews: "520+",
-      googleUrl: "https://maps.google.com",
-      image: "/images/branches/porur.jpg",
+      rating: "4.1",
+      reviews: "400+",
+      googleUrl: "https://maps.google.com/?q=Buhari+Hotel+Shenoy+Nagar",
+      image: "/images/branches/anna-nagar.jpg", // Placeholder
       isMain: false,
+      notes: "Popular local spot"
     },
     {
-      name: "Tambaram Branch",
-      address: "GST Road, Tambaram, Chennai - 600045",
-      phone: "+91-44-2226-3456",
+      name: "Nandanam",
+      address: "Nandanam, Chennai (2nd Cross St)",
+      phone: "Varies",
       timing: "11:00 AM - 11:00 PM",
-      rating: "4.3",
-      reviews: "480+",
-      googleUrl: "https://maps.google.com",
-      image: "/images/branches/tambaram.jpg",
+      rating: "4.0",
+      reviews: "350+",
+      googleUrl: "https://maps.google.com/?q=Buhari+Hotel+Nandanam",
+      image: "/images/branches/adyar.jpg", // Placeholder
       isMain: false,
+      notes: "2nd Cross St"
     },
+    {
+      name: "Kolathur",
+      address: "20, Teacher's Colony, Vivekanda Main Rd, Chennai 600099",
+      phone: "Varies",
+      timing: "11:00 AM - 11:00 PM",
+      rating: "4.4",
+      reviews: "600+",
+      googleUrl: "https://maps.google.com/?q=Buhari+Hotel+Kolathur",
+      image: "/images/branches/porur.jpg", // Placeholder
+      isMain: false,
+      notes: "Teacher's Colony"
+    },
+    {
+      name: "Medavakkam",
+      address: "Medavakkam, Chennai",
+      phone: "Varies",
+      timing: "11:00 AM - 11:00 PM",
+      rating: "4.0",
+      reviews: "300+",
+      googleUrl: "https://maps.google.com/?q=Buhari+Hotel+Medavakkam",
+      image: "/images/branches/tambaram.jpg", // Placeholder
+      isMain: false,
+      notes: "Developing area"
+    },
+    {
+      name: "Vandalur",
+      address: "Vandalur, Chennai",
+      phone: "Varies",
+      timing: "11:00 AM - 11:00 PM",
+      rating: "3.5",
+      reviews: "200+",
+      googleUrl: "https://maps.google.com/?q=Buhari+Hotel+Vandalur",
+      image: "/images/branches/tambaram.jpg", // Placeholder
+      isMain: false,
+      notes: "Near Zoo"
+    }
   ];
 
   return (
@@ -80,12 +137,12 @@ const BranchesSection = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
-          <h2 className="text-xl md:text-5xl font-serif text-ruby-800 mb-6">
+          <h2 className="text-3xl md:text-5xl font-serif text-gold-400 mb-6">
             Our Branches Across Chennai
           </h2>
-           <div className="w-12 sm:w-20 h-1 bg-gradient-to-r from-amber-500 to-rose-500 mx-auto mb-4 rounded-full"></div>
-          <p className="text-m font-medium text-gray-700 max-w-3xl mx-auto">
-            Experience the royal taste of Buhari Hotel at any of our 6 conveniently located
+          <div className="w-12 sm:w-20 h-1 bg-gradient-to-r from-amber-500 to-rose-500 mx-auto mb-4 rounded-full"></div>
+          <p className="text-lg font-medium text-gray-300 max-w-3xl mx-auto">
+            Experience the royal taste of Buhari Hotel at any of our 10 conveniently located
             branches across Chennai. Each branch maintains the same authentic recipes and quality service.
           </p>
         </div>
@@ -106,22 +163,23 @@ const BranchesSection = () => {
           {branches.map((branch, index) => (
             <SwiperSlide key={index}>
               <div
-                className={`relative rounded-xl shadow-lg overflow-hidden border-2 transform hover:scale-105 transition duration-300 ${
-                  branch.isMain ? "border-yellow-400 ring-2 ring-yellow-200" : "border-gray-200"
-                }`}
+                className={`relative rounded-xl shadow-lg overflow-hidden border-2 transform hover:scale-105 transition duration-300 ${branch.isMain ? "border-yellow-400 ring-2 ring-yellow-200" : "border-gray-200"
+                  }`}
               >
-                {/* Background Image */}
-                <div
-                  className="h-64 sm:h-72 md:h-80 bg-cover bg-center relative"
-                  style={{
-                    backgroundImage: `url(${branch.image})`,
-                  }}
-                >
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-black/10 z-0" />
+                {/* Background Image Container */}
+                <div className="h-64 sm:h-72 md:h-80 relative">
+                  <Image
+                    src={branch.image}
+                    alt={branch.name}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-black/10 z-10" />
                 </div>
 
                 {/* Info */}
-                <div className="p-5 bg-white relative z-10">
+                <div className="p-5 bg-white relative z-20">
                   {branch.isMain && (
                     <div className="bg-yellow-500 text-white text-xs font-semibold px-3 py-1 rounded-full mb-2 inline-block">
                       Main Branch
@@ -167,9 +225,6 @@ const BranchesSection = () => {
             </SwiperSlide>
           ))}
         </Swiper>
-
-        {/* Call-to-action */}
-       
       </div>
     </section>
   );

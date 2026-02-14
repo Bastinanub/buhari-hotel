@@ -1,14 +1,17 @@
+'use client';
+
 import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Crown } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
+import Image from 'next/image';
 
 const SignatureDishesSection = () => {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: false, amount: 0.3 });
 
   return (
-    <section 
+    <section
       ref={sectionRef}
       className="relative py-20 md:py-32 overflow-hidden"
       style={{
@@ -20,7 +23,7 @@ const SignatureDishesSection = () => {
     >
       <div className="container mx-auto px-4">
         <div className="flex flex-col lg:flex-row-reverse items-center gap-12 xl:gap-20">
-          
+
           {/* Image sliding from right */}
           <motion.div
             className="w-full lg:w-1/2"
@@ -28,9 +31,11 @@ const SignatureDishesSection = () => {
             animate={{ x: isInView ? 0 : 200, opacity: isInView ? 1 : 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
-            <img 
+            <Image
               src="/images/serving st.png"
               alt="Serving Illustration"
+              width={600}
+              height={500}
               className="w-full h-full object-cover"
             />
           </motion.div>
@@ -81,7 +86,7 @@ const SignatureDishesSection = () => {
               transition={{ duration: 0.6, delay: 1.7 }}
               className="pt-4"
             >
-              <Link to="/menu">
+              <Link href="/menu">
                 <button className="px-8 py-3 bg-amber-600 hover:bg-amber-700 text-white font-medium rounded-full transition-all transform hover:scale-105 shadow-lg">
                   Explore Full Menu &gt;&gt;
                 </button>

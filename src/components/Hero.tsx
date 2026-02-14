@@ -1,9 +1,13 @@
+'use client';
+
 import React, { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
 import { Star, MapPin } from 'lucide-react';
 
 // Floating animation component
-const FloatingElement = ({ children, delay = 0, direction = 'up' }) => {
-  const ref = useRef(null);
+const FloatingElement = ({ children, delay = 0, direction = 'up' }: { children: React.ReactNode, delay?: number, direction?: string }) => {
+  const ref = useRef<HTMLDivElement>(null);
   const [isInView, setIsInView] = useState(false);
 
   useEffect(() => {
@@ -52,25 +56,37 @@ const Hero = () => {
           {/* Animated Images */}
           <div className="flex flex-col items-center space-y-3 sm:space-y-4 mb-4">
             <FloatingElement delay={0}>
-              <img
-                src="images/buhari hotel logo2.png"
-                alt="Hero Part 1"
-                className="w-52 sm:w-72 md:w-80 object-contain mx-auto"
-              />
+              <div className="relative w-52 sm:w-72 md:w-80 h-32 mx-auto">
+                <Image
+                  src="/images/buhari hotel logo2.png"
+                  alt="Hero Part 1"
+                  fill
+                  className="object-contain"
+                  priority
+                />
+              </div>
             </FloatingElement>
             <FloatingElement delay={200}>
-              <img
-                src="images/buhari text.png"
-                alt="Buhari Hotel Text"
-                className="w-52 sm:w-72 md:w-80 object-contain mx-auto"
-              />
+              <div className="relative w-52 sm:w-72 md:w-80 h-24 mx-auto">
+                <Image
+                  src="/images/buhari text.png"
+                  alt="Buhari Hotel Text"
+                  fill
+                  className="object-contain"
+                  priority
+                />
+              </div>
             </FloatingElement>
             <FloatingElement delay={400}>
-              <img
-                src="images/hero 2.png"
-                alt="Hero Part 2"
-                className="w-40 sm:w-52 md:w-60 object-contain mx-auto"
-              />
+              <div className="relative w-40 sm:w-52 md:w-60 h-40 mx-auto">
+                <Image
+                  src="/images/hero 2.png"
+                  alt="Hero Part 2"
+                  fill
+                  className="object-contain"
+                  priority
+                />
+              </div>
             </FloatingElement>
           </div>
 
@@ -84,13 +100,13 @@ const Hero = () => {
           {/* Info Tags */}
           <FloatingElement delay={800}>
             <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-8 mb-8">
-              <div className="flex items-center space-x-2 text-#2E0D14 font-semibold">
+              <div className="flex items-center space-x-2 text-[#2E0D14] font-semibold">
                 <Star className="h-5 w-5 text-gold-400" />
                 <span className="text-base sm:text-lg">Chennai's Royal Dining Experience</span>
               </div>
-              <div className="flex items-center space-x-2 text-#2E0D14 font-semibold">
+              <div className="flex items-center space-x-2 text-[#2E0D14] font-semibold">
                 <MapPin className="h-5 w-5 text-gold-400" />
-                <span className="text-base sm:text-lg">6 Branches Across Chennai</span>
+                <span className="text-base sm:text-lg">10 Branches Across Chennai</span>
               </div>
             </div>
           </FloatingElement>
@@ -98,12 +114,12 @@ const Hero = () => {
           {/* Buttons */}
           <FloatingElement delay={1000} direction="up">
             <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 justify-center">
-              <button className="px-8 py-3 bg-gold-500 hover:bg-gold-600 text-white font-semibold rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200">
+              <Link href="/menu" className="px-8 py-3 bg-gold-500 hover:bg-gold-600 text-white font-semibold rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200">
                 View Menu
-              </button>
-              <button className="px-8 py-3 bg-transparent border-2 border-gold-400 text-gold-400 hover:bg-gold-400 hover:text-white font-semibold rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200">
+              </Link>
+              <a href="#branches" className="px-8 py-3 bg-transparent border-2 border-gold-400 text-gold-400 hover:bg-gold-400 hover:text-white font-semibold rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200">
                 Find Branches
-              </button>
+              </a>
             </div>
           </FloatingElement>
         </div>

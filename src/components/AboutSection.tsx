@@ -1,4 +1,7 @@
+'use client';
+
 import React, { useRef } from 'react';
+import Image from 'next/image';
 import { motion, useInView } from 'framer-motion';
 
 const AboutSection = () => {
@@ -6,7 +9,8 @@ const AboutSection = () => {
   const isInView = useInView(sectionRef, { once: false, amount: 0.3 });
 
   return (
-    <section 
+    <section
+      id="about"
       ref={sectionRef}
       className="relative py-20 md:py-32 overflow-hidden"
       style={{
@@ -22,16 +26,18 @@ const AboutSection = () => {
           <motion.div
             className="w-full lg:w-1/2"
             initial={{ x: -200, opacity: 0 }}
-            animate={{ 
+            animate={{
               x: isInView ? 0 : -200,
               opacity: isInView ? 1 : 0
             }}
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
-            <img 
+            <Image
               src="/images/chefs st.png"
               alt="Restaurant interior"
-              className="w-full h-full object-cover"
+              width={800}
+              height={600}
+              className="w-full h-full object-cover rounded-lg shadow-xl"
             />
           </motion.div>
 
